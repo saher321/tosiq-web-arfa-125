@@ -1,10 +1,11 @@
 import React, { useState } from 'react'
 import AuthLayout from '../../layouts/AuthLayout'
-import { ActionButton, InputField } from '../../components/CompLibrary'
+import { ActionButton, Divider, InputField } from '../../components/CompLibrary'
 import { useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 import axios from 'axios'
 import { REGISTER_API } from '../../utils/server_apis.js'
+import { Link } from 'react-router'
 
 const Register = () => {
     const [loading, setLoading] = useState(false)
@@ -63,6 +64,10 @@ const Register = () => {
                         <ActionButton state={loading} text={"Register"} />
                     </div>
                 </form>
+                <Divider />
+                <div className='my-5'>
+                    Already have an account? <Link className='text-blue-700 hover:underline' to={'/auth/login'}>Login</Link>
+                </div>
             </div>
         </div>
         </AuthLayout>

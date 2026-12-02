@@ -47,3 +47,40 @@ export const register = async (req, res) => {
         console.log(error)
     }
 }
+
+export const login = async (req, res) => {
+    const { email, password } = req.body
+    
+    if (!email || !password) {
+        return res.send({
+            status: false,
+            message: "Input field cannot be empty"
+        })
+    }
+
+    try {
+        const user = await User.findOne({ email: email })
+        if (!user) {
+            return res.send({
+                status: false,
+                message: "User not found!"
+            })
+        }
+
+        const isMatched = await bcrypt.compare(password, user.password);
+
+        if (isMatched) {
+            return res.send({
+                status: true,
+                message: "Loggedin successfully"
+            })
+        } else {
+            return res.send({
+                status: false,
+                message: "Password is incorrect"
+            })
+        }
+    } catch (error) {
+        console.log(error)
+    }
+}

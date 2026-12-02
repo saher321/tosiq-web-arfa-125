@@ -33,3 +33,6 @@
 
 1 Dec, 2026 (PMS - Register ui, api integration)
 	- https://www.youtube.com/watch?v=VWev_PiIstc
+
+2 Dec, 2026 (PMS - Login ui, api integration, jwt)
+	- https://www.youtube.com/watch?v=JV8nitMtXqw
