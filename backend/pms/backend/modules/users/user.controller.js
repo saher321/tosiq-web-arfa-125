@@ -1,5 +1,8 @@
 import User from "./user.model.js"
 import bcrypt from "bcryptjs";
+import jwt from 'jsonwebtoken'
+import dotenv from 'dotenv'
+dotenv.config()
 
 export const register = async (req, res) => {
     const { fullName, email, password } = req.body
@@ -70,8 +73,17 @@ export const login = async (req, res) => {
         const isMatched = await bcrypt.compare(password, user.password);
 
         if (isMatched) {
+
+            const token = jwt.sign({
+                id: user._id, fullName: user.fullName, email: user.email, admin: user.isAdmin
+            }, 
+                process.env.SECRET_KEY, 
+                {expiresIn: "7d"}
+            )
+
             return res.send({
                 status: true,
+                token,
                 message: "Loggedin successfully"
             })
         } else {

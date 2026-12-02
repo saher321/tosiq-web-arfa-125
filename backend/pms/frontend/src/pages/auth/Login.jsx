@@ -17,6 +17,7 @@ const Login = () => {
             setLoading(true)
             const response = await axios.post(LOGIN_API, data)
             if (response.data.status == true) {
+                console.log(response.data)
                 toast.success(response.data.message)
                 navigate("/", { replace: true })
             } else {
