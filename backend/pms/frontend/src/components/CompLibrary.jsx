@@ -16,7 +16,7 @@ export const ActionButton = ({state, text, ...otherProps }) => {
         className="disabled:opacity-75 disabled:cursor-not-allowed my-5 cursor-pointer hover:shadow-lg bg-green-800 py-2 px-5 rounded text-white "
         disabled={state}
         >
-            {state ? "Please, wait..." : text}
+            {state ? "Please wait..." : text}
         </button>
     )
 }

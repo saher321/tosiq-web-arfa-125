@@ -36,3 +36,6 @@
 
 2 Dec, 2026 (PMS - Login ui, api integration, jwt)
 	- https://www.youtube.com/watch?v=JV8nitMtXqw
+
+7 Dec, 2026 (PMS - Forgot ui, api integration, email with otp)
+	- https://www.youtube.com/watch?v=UgOLENhu5NY

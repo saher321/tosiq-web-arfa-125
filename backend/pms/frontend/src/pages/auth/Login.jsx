@@ -56,8 +56,9 @@ const Login = () => {
                         hint="xxxxxx"
                         />
                     </div>
-                    <div>
+                    <div className='flex items-center justify-between'>
                         <ActionButton state={loading} text={"Login"} />
+                        <Link className='text-blue-700 hover:underline' to={'/auth/forgot-password'}>Forgot Password?</Link>
                     </div>
                 </form>
                 <Divider />

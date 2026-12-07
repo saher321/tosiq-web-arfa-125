@@ -2,6 +2,7 @@ import User from "./user.model.js"
 import bcrypt from "bcryptjs";
 import jwt from 'jsonwebtoken'
 import dotenv from 'dotenv'
+import { generateCode, sendEmail } from "../../utils/common.js";
 dotenv.config()
 
 export const register = async (req, res) => {
@@ -96,3 +97,56 @@ export const login = async (req, res) => {
         console.log(error)
     }
 }
+
+export const forgotPassword = async (req, res) => {
+    const { email } = req.body
+    if (!email) {
+        return res.send({
+            status: false,
+            message: "Email is not provided!"
+        })
+    }
+
+    try {
+        const user = await User.findOne({email: email})
+        if (!user) {
+            return res.send({
+                status: false,
+                message: "Email not found!"
+            })
+        }
+        // otp code generated
+        const otp = generateCode()
+        const subject = "PMS - RESET PASSWORD OTP 🔐"
+        const content = `
+        Hello <strong> ${user.fullName} </strong>, <br />
+        <p>
+        This is your one time passcode (OTP):
+        <h1> ${otp} </h1>
+        <small> <strong> Note: Don't share this otp to anyone </strong> </small>
+        </p>
+        `
+
+        const ok = await sendEmail(user.email, subject, content)
+
+        if (ok) {
+            user.otp = otp
+            user.isOtpVerified = false
+            user.save()
+            return res.send({
+                status: true,
+                message: "OTP code has been sent to your email"
+            })
+        } else {
+            return res.send({
+                status: false,
+                message: "Failed to send otp, try again!"
+            })
+        }
+
+    } catch (error) {
+        console.log("Error:", error)
+    }
+}
+
+export const resetPassword = async (req, res) => {}
