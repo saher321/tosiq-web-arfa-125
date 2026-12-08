@@ -19,7 +19,7 @@ const Login = () => {
             if (response.data.status == true) {
                 console.log(response.data)
                 toast.success(response.data.message)
-                navigate("/", { replace: true })
+                navigate("/dashboard", { replace: true })
             } else {
                 toast.error(response.data.message)
             }

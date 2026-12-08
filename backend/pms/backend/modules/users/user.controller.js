@@ -24,6 +24,7 @@ export const register = async (req, res) => {
             })
         }
 
+        // password123 => (hash) => $ecwwdwer23.d2d232d82hd2d2.d3d23qd
         const salt = await bcrypt.genSaltSync(10);
         const encPass = await bcrypt.hash(password, salt);
 
@@ -149,4 +150,49 @@ export const forgotPassword = async (req, res) => {
     }
 }
 
-export const resetPassword = async (req, res) => {}
+export const resetPassword = async (req, res) => {
+    const { email, otp, newPassword } = req.body
+    if (!otp || !newPassword) {
+        return res.send({
+            status: false,
+            message: "Fields can't be empty!"
+        })
+    }
+
+    try {
+        const user = await User.findOne({email: email})
+        if (!user) {
+            return res.send({
+                status: false,
+                message: "User not found!"
+            })
+        }
+        // otp matching
+        const isOtpMatched = (otp == user.otp) ? true : false
+
+        if (isOtpMatched) {
+            
+            // otp reset
+            user.otp = null
+            user.isOtpVerified = true
+            // encrypted our new password
+            const salt = await bcrypt.genSaltSync(10);
+            const encPass = await bcrypt.hash(newPassword, salt);
+            user.password = encPass
+
+            user.save()
+            return res.send({
+                status: true,
+                message: "Password has been changed!"
+            })
+        } else {
+            return res.send({
+                status: false,
+                message: "Otp is incorrect!"
+            })
+        }
+
+    } catch (error) {
+        console.log("Error:", error)
+    }
+}

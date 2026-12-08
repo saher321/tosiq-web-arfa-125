@@ -17,9 +17,9 @@ const ForgotPassword = () => {
             setLoading(true)
             const response = await axios.post(FORGOT_API, data)
             if (response.data.status == true) {
-                console.log(response.data)
+                localStorage.setItem("fEmail", data.email)
                 toast.success(response.data.message)
-                // navigate("/auth/reset-password", { replace: true })
+                navigate("/auth/reset-password", { replace: true })
             } else {
                 toast.error(response.data.message)
             }
