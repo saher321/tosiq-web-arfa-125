@@ -6,11 +6,13 @@ import toast from 'react-hot-toast'
 import axios from 'axios'
 import { LOGIN_API } from '../../utils/server_apis.js'
 import { Link, useNavigate } from 'react-router'
+import { useAuth } from '../../store/useAuth.js'
 
 const Login = () => {
     const [loading, setLoading] = useState(false)
     const { register, handleSubmit } = useForm()
     const navigate = useNavigate()
+    const isAuthenticated = useAuth(state => state.isAuthenticated)
 
     const handleLoginUser = async (data) => {
         try {
@@ -35,6 +37,7 @@ const Login = () => {
         <AuthLayout>
         <div>
             <div>
+                {isAuthenticated ? "OK": "Not ok"}
                 <h1 className='font-bold text-xl'>Login</h1>
                 <p className='text-[12px] text-gray-500'>Fill details in boxes to verify</p>
             </div>
