@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import AuthLayout from '../../layouts/AuthLayout'
 import { ActionButton, Divider, InputField } from '../../components/CompLibrary'
 import { useForm } from 'react-hook-form'
@@ -32,6 +32,10 @@ const Login = () => {
             setLoading(false)
         }
     }
+
+    // const filteredData = useMemo(() => {
+    //     return array.filter()
+    // })
 
     return (
         <AuthLayout>
