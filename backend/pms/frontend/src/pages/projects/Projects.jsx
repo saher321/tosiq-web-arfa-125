@@ -5,6 +5,7 @@ import axios from 'axios'
 import { DEL_PROJECT_API, PROJECTS_API } from '../../utils/server_apis.js'
 import { Pencil, Trash } from 'lucide-react'
 import toast from 'react-hot-toast'
+import moment from 'moment';
 
 const Projects = () => {
     const [projects, setProjects] = useState([])
@@ -13,6 +14,7 @@ const Projects = () => {
         try {
             const response = await axios.get(PROJECTS_API)
             if (response.data.status == true){
+                console.log(response.data.projects)
                 setProjects(response.data.projects)
             }
         } catch (error) {
@@ -60,19 +62,22 @@ const Projects = () => {
                             <thead className="bg-slate-50">
                                 <tr>
                                     <th className="px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-600">
-                                        ID
+                                        Sr#
                                     </th>
                                     <th className="px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-600">
-                                        Name
+                                        Title
                                     </th>
                                     <th className="px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-600">
-                                        Email
+                                        Customer
                                     </th>
                                     <th className="px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-600">
-                                        Contact
+                                        Status
                                     </th>
                                     <th className="px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-600">
-                                        Address
+                                        Deadline
+                                    </th>
+                                    <th className="px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-600">
+                                        Created at
                                     </th>
                                     <th className="px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-600">
                                         &nbsp;
@@ -81,32 +86,51 @@ const Projects = () => {
                             </thead>
 
                             <tbody className="divide-y divide-slate-200 bg-white">
-                                { projects.length > 0 ? projects.map((c, i) => {
+                                { projects.length > 0 ? projects.map((p, i) => {
                                     return (
                                         <tr key={i} className="transition-colors hover:bg-slate-50">
                                             <td className="whitespace-nowrap px-6 py-4 text-sm text-slate-700">
                                                 {i+1}
                                             </td>
                                             <td className="whitespace-nowrap px-6 py-4 text-sm font-medium text-slate-900">
-                                                {c.fullName}
+                                                {p.title}
                                             </td>
                                             <td className="whitespace-nowrap px-6 py-4 text-sm text-slate-600">
-                                                {c.email}
+                                                {p.customer?.fullName}
+                                            </td>
+                                            <td className="whitespace-nowrap px-6 py-4 text-sm capitalize text-slate-600">
+                                                { p.status == "active" ?
+                                                <span className="bg-[#F1E7FE] text-[#7D23CC] rounded p-1 text-xs ">
+                                                    {p.status}
+                                                </span> :
+                                                p.status == "pending" ?
+                                                <span className="bg-[#FEEFD8]  text-[#B43713] rounded p-1 text-xs ">
+                                                    {p.status}
+                                                </span> :
+                                                p.status == "cancelled" ?
+                                                <span className="bg-[#FDE1E3] text-[#AA131F] rounded p-1 text-xs ">
+                                                    {p.status}
+                                                </span> :
+                                                p.status == "completed" &&
+                                                <span className="bg-[#DFFCE6] text-[#257339] rounded p-1 text-xs ">
+                                                    {p.status}
+                                                </span>
+                                                }
                                             </td>
                                             <td className="whitespace-nowrap px-6 py-4 text-sm text-slate-600">
-                                                {c.contact}
+                                                <span className="bg-[#FDE1E3] text-[#AA131F] rounded p-1 text-xs font-bold">
+                                                    {moment(p.deadLine).format('ll')}
+                                                </span>
                                             </td>
-                                            <td className="px-6 py-4 text-sm text-slate-600">
-                                                <p className='w-28 truncate'>
-                                                    {c.address}
-                                                </p>
+                                            <td className="whitespace-nowrap px-6 py-4 text-sm text-slate-600">
+                                                {moment(p.createdAt).format('ll')}
                                             </td>
                                             <td className="px-6 py-4 text-sm text-slate-600">
                                                 <div className='flex gap-3'>
-                                                    <Link to={`/projects/edit/${c._id}`}>
+                                                    <Link to={`/projects/edit/${p._id}`}>
                                                         <Pencil size={16} />
                                                     </Link>
-                                                    <button onClick={() => handleDeleteProject(c._id)}>
+                                                    <button onClick={() => handleDeleteProject(p._id)}>
                                                         <Trash size={16}/>
                                                     </button>
                                                 </div>

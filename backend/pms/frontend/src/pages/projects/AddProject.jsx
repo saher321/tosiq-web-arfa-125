@@ -5,7 +5,7 @@ import { ActionButton, InputField, SelectField } from '../../components/CompLibr
 import { useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 import axios from 'axios'
-import { ADD_CUSTOMER_API, CUSTOMER_NAMES_API } from '../../utils/server_apis.js'
+import { ADD_CUSTOMER_API, ADD_PROJECT_API, CUSTOMER_NAMES_API } from '../../utils/server_apis.js'
 import { statuses } from '../../utils/common.js'
 
 const AddProject = () => {
@@ -30,16 +30,16 @@ const AddProject = () => {
     const handleAddProject = async (data) => {
         try {
             setLoading(true)
-            const response = await axios.post(ADD_CUSTOMER_API, data)
+            const response = await axios.post(ADD_PROJECT_API, data)
             if (response.data.status == true) {
                 toast.success(response.data.message)
-                navigate("/customers", {replace: true})
+                navigate("/projects", {replace: true})
             } else {
                 toast.error(response.data.message)                
             }
             
         } catch (error) {
-            toast.error("Internal server error")
+            toast.error(error.response?.data?.message || "Internal server error")
             console.log("Error", error)
         } finally {
             setLoading(false)
@@ -62,7 +62,7 @@ const AddProject = () => {
                 <section className="rounded-lg border border-slate-200 bg-white">
                     <div className="border-b border-b-gray-200 flex items-center justify-between px-5 py-4">
                         <h2 className="text-sm font-semibold">Create new project</h2>
-                        <Link to={'/customers'} className="text-sm text-teal-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">
+                        <Link to={'/projects'} className="text-sm text-teal-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">
                             View all
                         </Link>
                     </div>
@@ -94,7 +94,7 @@ const AddProject = () => {
                             <div className="col-span-4">
                                 <label htmlFor="">Start Date</label>
                                 <InputField
-                                { ...register("address") }
+                                { ...register("startDate") }
                                 type='date'
                                 hint={"e.g: Lahore, Pakistan"}
                                 />
@@ -102,7 +102,7 @@ const AddProject = () => {
                             <div className="col-span-4">
                                 <label htmlFor="">Deadline</label>
                                 <InputField
-                                { ...register("address") }
+                                { ...register("deadLine") }
                                 type='date'
                                 hint={"e.g: Lahore, Pakistan"}
                                 />
@@ -117,7 +117,7 @@ const AddProject = () => {
                             <div className="col-span-12">
                                 <ActionButton
                                 state={loading}
-                                text={"Add customer"}
+                                text={"Add project"}
                                 />
                             </div>
                         </div>

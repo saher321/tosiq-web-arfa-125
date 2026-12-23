@@ -61,3 +61,7 @@
 
 22 Dec, 2026 (project apis: customer names, add project, add project ui)
 	- https://www.youtube.com/watch?v=wNVcMJ5FlyY
+
+23 Dec, 2026 (projects: creation of new project, and display and deletion, api integration)
+	1- https://www.youtube.com/watch?v=ADECcCdo3WI
+	2- https://www.youtube.com/watch?v=NQ9hRJJFQlQ

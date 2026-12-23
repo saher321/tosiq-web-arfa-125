@@ -30,7 +30,27 @@ export const getAllCustomerNames = async (req, res) => {
 }
 
 export const getAllProjects = async (req, res) => {
-    
+    try {
+        const projects = await Project.find({}).populate("customer")
+
+        if (projects.length == 0) {
+            return res.send({
+                status: false,
+                message: "No projects were found!"
+            })
+        }
+
+        return res.send({
+            status: true,
+            projects
+        })
+
+    } catch (error) {
+        return res.send({
+            status: false,
+            message: "Internal server error"
+        })
+    }
 }
 
 export const addProject = async (req, res) => {
