@@ -6,7 +6,7 @@ import { useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 import axios from 'axios'
 import { ADD_TASK_API, PROJECT_NAMES_API, ASSIGNEES_API } from '../../utils/server_apis.js'
-import { statuses } from '../../utils/common.js'
+import { priorities, statuses, taskStatuses } from '../../utils/common.js'
 
 const AddTask = () => {
     const [ loading, setLoading ] = useState(false)
@@ -32,7 +32,7 @@ const AddTask = () => {
         try {
             const response = await axios.get(ASSIGNEES_API)
             if (response.data.status == true) {
-                setAssignees(response.data.projectNames)
+                setAssignees(response.data.assignees)
             } else {
                 toast.error(response.data.message)
             }
@@ -76,7 +76,7 @@ const AddTask = () => {
                 {/* AddTask */}
                 <section className="rounded-lg border border-slate-200 bg-white">
                     <div className="border-b border-b-gray-200 flex items-center justify-between px-5 py-4">
-                        <h2 className="text-sm font-semibold">Create new project</h2>
+                        <h2 className="text-sm font-semibold">Create new task</h2>
                         <Link to={'/tasks'} className="text-sm text-teal-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">
                             View all
                         </Link>
@@ -92,47 +92,64 @@ const AddTask = () => {
                                 />
                             </div>
                             <div className="col-span-6">
-                                <label htmlFor="">Customer / Client</label>
+                                <label htmlFor="">Project</label>
                                 <SelectField
-                                { ...register("customer") }
+                                { ...register("project") }
                                 options={projectNames}
                                 hint="Select customer"
+                                />
+                            </div>
+                            <div className="col-span-4">
+                                <label htmlFor="">Assignee</label>
+                                <SelectField
+                                { ...register("assignee") }
+                                options={assignees}
                                 />
                             </div>
                             <div className="col-span-4">
                                 <label htmlFor="">Status</label>
                                 <SelectField
                                 { ...register("status") }
-                                options={statuses}
+                                options={taskStatuses}
                                 />
                             </div>
                             <div className="col-span-4">
-                                <label htmlFor="">Start Date</label>
+                                <label htmlFor="">Priority</label>
+                                <SelectField
+                                { ...register("priority") }
+                                options={priorities}
+                                />
+                            </div>
+                            <div className="col-span-6">
+                                <label htmlFor="">Start date</label>
                                 <InputField
                                 { ...register("startDate") }
-                                type='date'
-                                hint={"e.g: Lahore, Pakistan"}
+                                type="date"
                                 />
                             </div>
-                            <div className="col-span-4">
+                            <div className="col-span-6">
                                 <label htmlFor="">Deadline</label>
                                 <InputField
                                 { ...register("deadLine") }
-                                type='date'
-                                hint={"e.g: Lahore, Pakistan"}
+                                type="date"
                                 />
                             </div>
                             <div className="col-span-12">
-                                <label htmlFor="">Notes</label>
+                                <label htmlFor="">Reference URL</label>
                                 <InputField
-                                { ...register("notes") }
-                                hint={"e.g: Description for our project"}
+                                { ...register("referenceURL") }
+                                />
+                            </div>
+                            <div className="col-span-12">
+                                <label htmlFor="">Description</label>
+                                <InputField
+                                { ...register("description") }
                                 />
                             </div>
                             <div className="col-span-12">
                                 <ActionButton
                                 state={loading}
-                                text={"Add project"}
+                                text={"Add task"}
                                 />
                             </div>
                         </div>

@@ -68,3 +68,7 @@
 
 28 Dec, 2026 (project: updated with api integration)
 	- https://www.youtube.com/watch?v=22fG_Cac6JM
+
+29 Dec, 2026 (Task ui :: add / listing, with api integration)
+	- https://www.youtube.com/watch?v=1BYeuzeW_ko
+
