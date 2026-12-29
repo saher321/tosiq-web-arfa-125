@@ -60,7 +60,7 @@ export const getAllAssignees = async (req, res) => {
 
 export const getAllTasks = async (req, res) => {
     try {
-        const tasks = await Task.find({}).populate("project", "assignee")
+        const tasks = await Task.find({}).populate(["project", "assignee"])
 
         if (tasks.length == 0) {
             return res.send({
@@ -96,7 +96,7 @@ export const addTask = async (req, res) => {
     try {
         const taskObj = { title, project, assignee, status, priority, startDate, 
         deadLine, referenceURL, description }
-        
+
         const result = await Task.create(taskObj)
 
         if (!result) {

@@ -68,13 +68,19 @@ const Tasks = () => {
                                         Title
                                     </th>
                                     <th className="px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-600">
-                                        Customer
+                                        Assignee
+                                    </th>
+                                    <th className="px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-600">
+                                        Project
                                     </th>
                                     <th className="px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-600">
                                         Status
                                     </th>
                                     <th className="px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-600">
                                         Deadline
+                                    </th>
+                                    <th className="px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-600">
+                                        Attachment
                                     </th>
                                     <th className="px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-600">
                                         Created at
@@ -86,51 +92,59 @@ const Tasks = () => {
                             </thead>
 
                             <tbody className="divide-y divide-slate-200 bg-white">
-                                { tasks.length > 0 ? tasks.map((p, i) => {
+                                { tasks.length > 0 ? tasks.map((t, i) => {
                                     return (
                                         <tr key={i} className="transition-colors hover:bg-slate-50">
                                             <td className="whitespace-nowrap px-6 py-4 text-sm text-slate-700">
                                                 {i+1}
                                             </td>
                                             <td className="whitespace-nowrap px-6 py-4 text-sm font-medium text-slate-900">
-                                                {p.title}
+                                                {t.title}
+                                            </td>
+                                            <td className="whitespace-nowrap px-6 py-4 text-sm font-medium text-slate-900">
+                                                {t.assignee?.fullName}
                                             </td>
                                             <td className="whitespace-nowrap px-6 py-4 text-sm text-slate-600">
-                                                {p.customer?.fullName}
+                                                {t.project?.title}
                                             </td>
                                             <td className="whitespace-nowrap px-6 py-4 text-sm capitalize text-slate-600">
-                                                { p.status == "active" ?
+                                                { t.status == "active" ?
                                                 <span className="bg-[#F1E7FE] text-[#7D23CC] rounded p-1 text-xs ">
-                                                    {p.status}
+                                                    {t.status}
                                                 </span> :
-                                                p.status == "pending" ?
+                                                t.status == "pending" ?
                                                 <span className="bg-[#FEEFD8]  text-[#B43713] rounded p-1 text-xs ">
-                                                    {p.status}
+                                                    {t.status}
                                                 </span> :
-                                                p.status == "cancelled" ?
+                                                t.status == "cancelled" ?
                                                 <span className="bg-[#FDE1E3] text-[#AA131F] rounded p-1 text-xs ">
-                                                    {p.status}
+                                                    {t.status}
                                                 </span> :
-                                                p.status == "completed" &&
+                                                t.status == "completed" &&
                                                 <span className="bg-[#DFFCE6] text-[#257339] rounded p-1 text-xs ">
-                                                    {p.status}
+                                                    {t.status}
                                                 </span>
                                                 }
                                             </td>
                                             <td className="whitespace-nowrap px-6 py-4 text-sm text-slate-600">
                                                 <span className="bg-[#FDE1E3] text-[#AA131F] rounded p-1 text-xs font-bold">
-                                                    {moment(p.deadLine).format('ll')}
+                                                    {moment(t.deadLine).format('ll')}
                                                 </span>
                                             </td>
                                             <td className="whitespace-nowrap px-6 py-4 text-sm text-slate-600">
-                                                {moment(p.createdAt).format('ll')}
+                                                <a 
+                                                className="text-xs text-blue-700 underline"
+                                                href={t.referenceURL} target="_blank">Link</a>
+                                            </td>
+                                            <td className="whitespace-nowrap px-6 py-4 text-sm text-slate-600">
+                                                {moment(t.createdAt).format('ll')}
                                             </td>
                                             <td className="px-6 py-4 text-sm text-slate-600">
                                                 <div className='flex gap-3'>
-                                                    <Link to={`/tasks/edit/${p._id}`}>
+                                                    <Link to={`/tasks/edit/${t._id}`}>
                                                         <Pencil size={16} />
                                                     </Link>
-                                                    <button onClick={() => handleDeleteTask(p._id)}>
+                                                    <button onClick={() => handleDeleteTask(t._id)}>
                                                         <Trash size={16}/>
                                                     </button>
                                                 </div>
