@@ -6,10 +6,11 @@ import { DEL_PROJECT_API, PROJECTS_API } from '../../utils/server_apis.js'
 import { Pencil, Trash } from 'lucide-react'
 import toast from 'react-hot-toast'
 import moment from 'moment';
+import { useAuth } from '../../store/useAuth.js'
 
 const Projects = () => {
     const [projects, setProjects] = useState([])
-
+    const token = useAuth(state => state.token)
     const getAllProjects = async () => {
         try {
             const response = await axios.get(PROJECTS_API)
@@ -25,7 +26,11 @@ const Projects = () => {
     const handleDeleteProject = async (id) => {
         if (!confirm("Delete this project forever?")) return;
         try {
-            const response = await axios.delete(`${DEL_PROJECT_API}/${id}`)
+            const response = await axios.delete(`${DEL_PROJECT_API}/${id}`, {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            })
             if (response.data.status == true){
                 toast.success(response.data.message)
                 setProjects(response.data.projects)
